@@ -1,0 +1,65 @@
+{% comment %}
+  Purelane reusable product card
+
+  Handles:
+  - Product image
+  - Missing image fallback
+  - Product title
+  - Price / compare-at price
+  - Sold-out state
+{% endcomment %}
+
+<article class="purelane-product-card">
+  <a
+    href="{{ product.url }}"
+    class="purelane-product-card__link"
+    aria-label="{{ product.title | escape }}"
+  >
+    <div class="purelane-product-card__media">
+      {% if product.featured_image %}
+        {{
+          product.featured_image
+          | image_url: width: 700
+          | image_tag:
+            loading: 'lazy',
+            widths: '350, 500, 700',
+            sizes: '(min-width: 990px) 25vw, 50vw',
+            class: 'purelane-product-card__image',
+            alt: product.featured_image.alt | default: product.title
+        }}
+      {% else %}
+        <div class="purelane-product-card__placeholder" aria-label="No product image available">
+          <span>No image</span>
+        </div>
+      {% endif %}
+
+      {% unless product.available %}
+        <span class="purelane-product-card__badge">
+          Sold out
+        </span>
+      {% endunless %}
+    </div>
+
+    <div class="purelane-product-card__content">
+      <h3 class="purelane-product-card__title">
+        {{ product.title | escape }}
+      </h3>
+
+      <div class="purelane-product-card__price">
+        {% if product.compare_at_price > product.price %}
+          <span class="purelane-product-card__price-current">
+            {{ product.price | money }}
+          </span>
+
+          <span class="purelane-product-card__price-compare">
+            {{ product.compare_at_price | money }}
+          </span>
+        {% else %}
+          <span class="purelane-product-card__price-current">
+            {{ product.price | money }}
+          </span>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+</article>
