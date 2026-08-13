@@ -1,0 +1,120 @@
+{{ 'purelane-combos.css' | asset_url | stylesheet_tag }}
+
+<section
+  id="PurelaneCombos-{{ section.id }}"
+  class="purelane-combos"
+>
+  <div class="purelane-combos__container">
+
+    <div class="purelane-combos__header">
+      <div>
+        {% if section.settings.eyebrow != blank %}
+          <p class="purelane-combos__eyebrow">
+            {{ section.settings.eyebrow }}
+          </p>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="purelane-combos__heading">
+            {{ section.settings.heading }}
+          </h2>
+        {% endif %}
+      </div>
+
+      {% if section.settings.description != blank %}
+        <div class="purelane-combos__description">
+          {{ section.settings.description }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% assign combos_collection = section.settings.collection %}
+
+    {% if combos_collection != blank and combos_collection.products_count > 0 %}
+
+      <div class="purelane-combos__grid">
+        {% for product in combos_collection.products limit: section.settings.products_to_show %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+
+    {% else %}
+
+      <div class="purelane-combos__empty">
+        <p>Select a collection containing your combo products.</p>
+      </div>
+
+    {% endif %}
+
+    {% if section.settings.show_view_all and combos_collection != blank %}
+      <div class="purelane-combos__actions">
+        <a
+          href="{{ combos_collection.url }}"
+          class="purelane-combos__button"
+        >
+          {{ section.settings.button_label }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane Combos",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Best sellers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean together, save together"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Our most-loved cleaning essentials, bundled for everyday routines.</p>"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View all combos"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Combos"
+    }
+  ]
+}
+{% endschema %}

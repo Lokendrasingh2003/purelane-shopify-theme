@@ -1,0 +1,112 @@
+.purelane-combos {
+  padding: 88px 20px;
+  background: #012d2a;
+  color: #f4eee6;
+}
+
+.purelane-combos__container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.purelane-combos__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  gap: 40px;
+  align-items: end;
+}
+
+.purelane-combos__eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.purelane-combos__heading {
+  margin: 0;
+  max-width: 720px;
+  font-size: clamp(34px, 4vw, 60px);
+  line-height: 0.98;
+}
+
+.purelane-combos__description {
+  line-height: 1.6;
+}
+
+.purelane-combos__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 18px;
+  margin-top: 52px;
+}
+
+.purelane-combos .purelane-product-card__media {
+  background: #e7dfd5;
+}
+
+.purelane-combos .purelane-product-card__title {
+  color: #f4eee6;
+}
+
+.purelane-combos .purelane-product-card__price-current,
+.purelane-combos .purelane-product-card__price-compare {
+  color: #f4eee6;
+}
+
+.purelane-combos .purelane-product-card__badge {
+  background: #f4eee6;
+  color: #012d2a;
+}
+
+.purelane-combos__actions {
+  margin-top: 44px;
+  text-align: center;
+}
+
+.purelane-combos__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 1px solid #f4eee6;
+  color: #f4eee6;
+  text-decoration: none;
+}
+
+.purelane-combos__empty {
+  margin-top: 40px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media screen and (max-width: 989px) {
+  .purelane-combos__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .purelane-combos__header {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .purelane-combos {
+    padding: 60px 16px;
+  }
+
+  .purelane-combos__grid {
+    gap: 28px 12px;
+    margin-top: 34px;
+  }
+
+  .purelane-combos__header {
+    gap: 24px;
+  }
+
+  .purelane-combos .purelane-product-card__title {
+    font-size: 14px;
+  }
+}
