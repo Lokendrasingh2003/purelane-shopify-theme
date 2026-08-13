@@ -1,0 +1,39 @@
+# Node modules
+node_modules/
+
+# Build outputs
+/dist/
+/build/
+
+# Shopify / theme dev
+.shopify/ 
+/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+
+# Ruby / bundler
+.bundle/
+vendor/bundle/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Misc
+*.zip
