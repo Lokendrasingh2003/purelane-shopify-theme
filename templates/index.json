@@ -53,12 +53,25 @@
     "show_view_all": true,
     "button_label": "View all combos"
   }
+},
+"purelane_bundles": {
+  "type": "purelane-bundles",
+  "settings": {
+    "eyebrow": "Better value",
+    "heading": "Bundle your clean routine",
+    "description": "<p>Everything you need for a simpler, cleaner home.</p>",
+    "collection": "bundles",
+    "products_to_show": 4,
+    "show_view_all": true,
+    "button_label": "View all bundles"
+  }
 }
   },
 
   "order": [
     "purelane_hero",
     "purelane_shop",
-    "purelane_combos"
+    "purelane_combos",
+    "purelane_bundles"
   ]
 }

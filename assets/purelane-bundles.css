@@ -1,0 +1,94 @@
+.purelane-bundles {
+  padding: 88px 20px;
+  background: #e7dfd5;
+  color: #012d2a;
+}
+
+.purelane-bundles__container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.purelane-bundles__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  gap: 40px;
+  align-items: end;
+}
+
+.purelane-bundles__eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.purelane-bundles__heading {
+  margin: 0;
+  max-width: 720px;
+  font-size: clamp(34px, 4vw, 60px);
+  line-height: 0.98;
+}
+
+.purelane-bundles__description {
+  line-height: 1.6;
+}
+
+.purelane-bundles__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 18px;
+  margin-top: 52px;
+}
+
+.purelane-bundles__actions {
+  margin-top: 44px;
+  text-align: center;
+}
+
+.purelane-bundles__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  background: #012d2a;
+  color: #f4eee6;
+  text-decoration: none;
+}
+
+.purelane-bundles__empty {
+  margin-top: 40px;
+  padding: 30px;
+  background: rgba(1, 45, 42, 0.08);
+}
+
+@media screen and (max-width: 989px) {
+  .purelane-bundles__header {
+    grid-template-columns: 1fr;
+  }
+
+  .purelane-bundles__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .purelane-bundles {
+    padding: 60px 16px;
+  }
+
+  .purelane-bundles__grid {
+    gap: 28px 12px;
+    margin-top: 34px;
+  }
+
+  .purelane-bundles__heading {
+    font-size: clamp(32px, 10vw, 46px);
+  }
+
+  .purelane-bundles__grid .purelane-product-card__title {
+    font-size: 14px;
+  }
+}
