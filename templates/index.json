@@ -65,6 +65,47 @@
     "show_view_all": true,
     "button_label": "View all bundles"
   }
+},
+"purelane_reviews": {
+  "type": "purelane-reviews",
+  "blocks": {
+    "review_1": {
+      "type": "review",
+      "settings": {
+        "rating": 5,
+        "quote": "It cleans beautifully without the harsh smell.",
+        "author": "Priya S.",
+        "product": "Multi-Surface Cleaner"
+      }
+    },
+    "review_2": {
+      "type": "review",
+      "settings": {
+        "rating": 5,
+        "quote": "Finally a plant-based cleaner that actually works.",
+        "author": "Ananya R.",
+        "product": "Bathroom Cleaner"
+      }
+    },
+    "review_3": {
+      "type": "review",
+      "settings": {
+        "rating": 5,
+        "quote": "The starter kit made switching to better cleaning products easy.",
+        "author": "Meera K.",
+        "product": "Cleaning Starter Kit"
+      }
+    }
+  },
+  "block_order": [
+    "review_1",
+    "review_2",
+    "review_3"
+  ],
+  "settings": {
+    "eyebrow": "Loved by clean homes",
+    "heading": "Good for your home. Better for the planet."
+  }
 }
   },
 
@@ -72,6 +113,7 @@
     "purelane_hero",
     "purelane_shop",
     "purelane_combos",
-    "purelane_bundles"
+    "purelane_bundles",
+    "purelane_reviews"
   ]
 }
